@@ -179,8 +179,7 @@ const dl=o=>'<dl>'+Object.entries(o).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v
 
 function resView(r){
  const stale=Date.now()-r.sync>24*H;
- app.innerHTML=`<div class="bar"><button class="ghost" id="back">← All tags</button></div>
- <article class="card"><div class="head"><div class="disc" style="background:${r.col}">${face(r)}</div>
+  <article class="card"><div class="head"><div class="disc" style="background:${r.col}">${face(r)}</div>
  <div><p class="mute" style="margin:0">Room ${esc(r.room)} · ${esc(r.name)}</p><p class="big">${esc(r.pref)}</p>
  <span class="stamp ${stale?'stale':''}">${stale?'⚠ Out of date — last synced '+ago(r.sync)+'. Check the care system.':'✓ Synced from care system '+ago(r.sync)}</span></div></div>
  ${r.allergy&&SEE[user.role].includes('care')?`<div class="allergy">Allergies: ${esc(r.allergy)}</div>`:''}
@@ -195,7 +194,7 @@ function resView(r){
  document.getElementById('back').onclick=()=>{location.hash='list'}}
 
 function logView(){
- app.innerHTML=`<div class="bar"><button class="ghost" id="back">← All tags</button><button class="ghost" id="clr">Clear trial log</button></div>
+
  <h1>Access log</h1><p class="mute">Every time a resident card is opened, who opened it and when is saved. A real system keeps this on the server for audits.</p>
  ${log.length?`<div class="scroll"><table><tr><th>When</th><th>Staff</th><th>Role</th><th>Resident</th></tr>${log.map(l=>`<tr><td class="n">${esc(fmt(l.t))}</td><td>${esc(l.u)}</td><td>${esc(l.role)}</td><td>${esc(l.res)} · Rm ${esc(l.room)}</td></tr>`).join('')}</table></div>`:'<p>No cards opened yet. Simulate a tap to see an entry here.</p>'}`;
  document.getElementById('back').onclick=()=>{location.hash='list'};
